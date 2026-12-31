@@ -23,11 +23,11 @@ const options = {
 }
 
 // Switzerland (~700 vertices)
-// gpsi x 37.05 ops/sec ±1.77% (49 runs sampled)
-// bentleyOttmann x 2,010 ops/sec ±1.52% (89 runs sampled)
-// sweepline x 2,621 ops/sec ±0.29% (95 runs sampled)
-// isects x 14.29 ops/sec ±2.16% (40 runs sampled)
-// - Fastest is sweepline
+// gpsi x 4,557 ops/sec ±0.69% (96 runs sampled)
+// bentleyOttmann x 6,600 ops/sec ±0.32% (100 runs sampled)
+// sweepline x 4,428 ops/sec ±0.16% (101 runs sampled)
+// isects x 64.23 ops/sec ±0.84% (68 runs sampled)
+// - Fastest is bentleyOttmann
 const suite = new Benchmark.Suite('Switzerland', options)
 suite
     .add('gpsi', function () {
@@ -45,9 +45,9 @@ suite
     .run()
 
 // Simple Case (6 vertices)
-// gpsi x 246,512 ops/sec ±1.23% (90 runs sampled)
-// bentleyOttmann x 546,326 ops/sec ±0.66% (92 runs sampled)
-// sweepline x 1,157,425 ops/sec ±1.04% (94 runs sampled)
+// gpsi x 1,311,032 ops/sec ±0.09% (101 runs sampled)
+// bentleyOttmann x 1,281,716 ops/sec ±0.09% (100 runs sampled)
+// sweepline x 2,416,477 ops/sec ±0.14% (101 runs sampled)
 // - Fastest is sweepline
 const suite2 = new Benchmark.Suite('Simple Case', options)
 suite2
@@ -63,7 +63,7 @@ suite2
     .run()
 
 // Chile - Vertical geometry (17,000 vertices)
-// sweepline x 35.64 ops/sec ±1.20% (62 runs sampled)
+// sweepline x 57.19 ops/sec ±0.19% (75 runs sampled)
 const suite3 = new Benchmark.Suite('Chile - Vertical geometry (17,000 vertices)', options)
 suite3
     // .add('bentleyOttmann', function () {
