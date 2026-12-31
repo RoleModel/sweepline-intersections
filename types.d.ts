@@ -10,3 +10,16 @@ declare function sweeplineIntersections(
 ): [number, number][];
 
 export default sweeplineIntersections;
+
+export interface EventQueue {
+  readonly length: number;
+}
+
+export class SweeplineIntersections {
+  addData(
+    geojson: FeatureCollection<GeometryObject> | Feature<GeometryObject> | GeometryObject,
+    alternateEventQueue?: EventQueue
+  ): void;
+  cloneEventQueue(): EventQueue;
+  getIntersections(ignoreSelfIntersections?: boolean): [number, number][];
+}

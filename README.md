@@ -33,10 +33,10 @@ eg
 This library also provide a class-based approach which is helpful if you want to check multiple geometries against a single geometry. This allows you to save the state of the initial event queue with the primary geometry.
 
 ````js
-    import SweeplineIntersectionsClass from 'sweepline-intersections/dist/SweeplineIntersectionsClass'
+    import {SweeplineIntersections} from 'sweepline-intersections'
 
     // create the base instance
-    const sl = new SweeplineIntersectionsClass()
+    const sl = new SweeplineIntersections()
     // populate the event queue with your primary geometry
     sl.addData(largeGeoJson)
     // clone the event queue in the original state so you can reuse it
@@ -54,7 +54,7 @@ This library also provide a class-based approach which is helpful if you want to
 ````
 
 #### API
-`new SweeplineIntersectionsClass()` - creates a new instance
+`new SweeplineIntersections()` - creates a new instance
 
 `.addData(geojson, existingQueue)` - add geojson to the event queue. The second argument for an `existingQueue` is optional, and takes a queue generated from `.cloneEventQueue()`
 

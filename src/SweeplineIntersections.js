@@ -1,7 +1,7 @@
 import TinyQueue from 'tinyqueue'
-import {checkWhichEventIsLeft} from './compareEvents'
-import fillEventQueue from './fillQueue'
-import runCheck from './runCheck'
+import {checkWhichEventIsLeft} from './compareEvents.js'
+import fillEventQueue from './fillQueue.js'
+import runCheck from './runCheck.js'
 
 export default class SweeplineIntersections {
 

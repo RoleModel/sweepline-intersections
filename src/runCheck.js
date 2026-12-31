@@ -1,9 +1,9 @@
 import TinyQueue from 'tinyqueue'
-import Segment from './Segment'
+import Segment from './Segment.js'
 
-import {checkWhichSegmentHasRightEndpointFirst} from './compareEvents'
-import {testSegmentIntersect} from './utils'
-// import {debugEventAndSegments, debugRemovingSegment} from './debug'
+import {checkWhichSegmentHasRightEndpointFirst} from './compareEvents.js'
+import {testSegmentIntersect} from './utils.js'
+// import {debugEventAndSegments, debugRemovingSegment} from './debug.js'
 
 export default function runCheck (eventQueue, ignoreSelfIntersections) {
     ignoreSelfIntersections = ignoreSelfIntersections ? ignoreSelfIntersections : false

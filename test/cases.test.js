@@ -4,7 +4,7 @@ import glob from 'glob'
 
 import load from 'load-json-file'
 
-import sweepline from '../src/main'
+import sweepline, {SweeplineIntersections} from '../src/main'
 
 const trueFixtures = glob.sync(path.join(__dirname, 'fixtures', 'simple', '*.geojson'))
 const falseFixtures = glob.sync(path.join(__dirname, 'fixtures', 'notSimple', '*.geojson'))
@@ -41,4 +41,17 @@ test('ignoreSelfIntersections param works', () => {
     const intersections = sweepline(geojson, false)
     expect(intersections.length).toBe(3)
     expect(intersections[0]).toEqual([19.88085507071179, -9.98118374351003])
+})
+
+test('SweeplineIntersections checks several features against a cloned queue', () => {
+    const line = coordinates => ({type: 'LineString', coordinates})
+    const sl = new SweeplineIntersections()
+    sl.addData(line([[0, 0], [2, 2]]))
+    const origQueue = sl.cloneEventQueue()
+
+    sl.addData(line([[0, 2], [2, 0]]), origQueue)
+    expect(sl.getIntersections(true)).toEqual([[1, 1]])
+
+    sl.addData(line([[5, 5], [6, 5]]), origQueue)
+    expect(sl.getIntersections(true)).toEqual([])
 })

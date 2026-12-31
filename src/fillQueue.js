@@ -1,5 +1,5 @@
-import Event from './Event'
-import {checkWhichEventIsLeft} from './compareEvents'
+import Event from './Event.js'
+import {checkWhichEventIsLeft} from './compareEvents.js'
 
 export default function fillEventQueue (geojson, eventQueue) {
     if (geojson.type === 'FeatureCollection') {

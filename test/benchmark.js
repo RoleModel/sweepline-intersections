@@ -5,7 +5,7 @@ import gpsi from 'geojson-polygon-self-intersections'
 import isects from '2d-polygon-self-intersections'
 import loadJsonFile from 'load-json-file'
 
-import sweepline from '../dist/sweeplineIntersections.esm.js'
+import sweepline from '../src/main.js'
 
 const regression = loadJsonFile.sync(path.join('test', 'fixtures', 'notSimple', 'example1.geojson'))
 const switzerland = loadJsonFile.sync(path.join('test', 'fixtures', 'notSimple', 'switzerlandKinked.geojson'))
