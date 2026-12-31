@@ -41,10 +41,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rowanwins/sweepline-intersections.git"
+    "url": "git+https://github.com/RoleModel/sweepline-intersections.git"
   },
   "bugs": {
-    "url": "https://github.com/rowanwins/sweepline-intersections/issues"
+    "url": "https://github.com/RoleModel/sweepline-intersections/issues"
   },
   "keywords": [
     "kinks",
