@@ -14,7 +14,7 @@ Valid inputs: Geojson `Feature` or `Geometry` including `Polygon`, `LineString`,
 Returns an array of intersection points eg, [[x1, y1], [x2, y2]] 
 
 ````js
-    const findIntersections = require('sweepline-intersections')
+    import findIntersections from 'sweepline-intersections'
 
     const box = {type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]}
     const intersections = findIntersections(box)
@@ -24,7 +24,7 @@ Returns an array of intersection points eg, [[x1, y1], [x2, y2]]
 Also accepts an optional boolean argument second which when set to true means the module won't detect self-intersections and will only report intersections between different features. This defaults to false.
 eg 
 ````js
-    const findIntersections = require('sweepline-intersections')
+    import findIntersections from 'sweepline-intersections'
     const intersectionsBetweenFeature = findIntersections(featureCollection, true)
     // returns an array of intersection points between features
 ````

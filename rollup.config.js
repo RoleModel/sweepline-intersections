@@ -16,29 +16,17 @@ const output = (input, file, format, plugins) => ({
 })
 
 export default [
-    output('./src/main.js', './dist/sweeplineIntersections.cjs', 'umd', [
-        strip(['debugEventAndSegments', 'debugRemovingSegment']),
-        commonjs(),
-        buble(),
-        resolve()
-    ]),
     output('./src/main.js', './dist/sweeplineIntersections.esm.js', 'esm', [
         strip(['debugEventAndSegments', 'debugRemovingSegment']),
         commonjs(),
         resolve()
     ]),
-    output('./src/main.js', './dist/sweeplineIntersections.min.js', 'umd', [
+    output('./src/main.js', './dist/sweeplineIntersections.min.js', 'iife', [
         strip(['debugEventAndSegments', 'debugRemovingSegment']),
         commonjs(),
         resolve(),
         buble(),
         terser()
-    ]),
-    output('./src/SweeplineIntersections.js', './dist/SweeplineIntersectionsClass.js', 'umd', [
-        strip(['debugEventAndSegments', 'debugRemovingSegment']),
-        commonjs(),
-        buble(),
-        resolve()
     ]),
     output('./src/SweeplineIntersections.js', './dist/SweeplineIntersectionsClass.esm.js', 'esm', [
         strip(['debugEventAndSegments', 'debugRemovingSegment']),

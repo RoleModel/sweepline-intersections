@@ -9,4 +9,4 @@ declare function sweeplineIntersections(
   ignoreSelfIntersections: boolean
 ): [number, number][];
 
-export = sweeplineIntersections;
+export default sweeplineIntersections;

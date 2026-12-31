@@ -3,11 +3,13 @@
   "version": "2.0.0",
   "type": "module",
   "description": "A module to check if a polygon self-intersects using a sweepline algorithm",
-  "main": "dist/sweeplineIntersections.cjs",
-  "module": "dist/sweeplineIntersections.esm.js",
-  "unpkg": "dist/sweeplineIntersections.min.js",
-  "jsdelivr": "dist/sweeplineIntersections.min.js",
-  "typings": "types.d.cts",
+  "exports": {
+    ".": {
+      "types": "./types.d.ts",
+      "default": "./dist/sweeplineIntersections.esm.js"
+    },
+    "./dist/SweeplineIntersectionsClass": "./dist/SweeplineIntersectionsClass.esm.js"
+  },
   "scripts": {
     "bench": "npm run build && node test/benchmark.js",
     "build": "rollup -c",
@@ -16,7 +18,7 @@
   },
   "files": [
     "dist/",
-    "types.d.cts"
+    "types.d.ts"
   ],
   "author": "",
   "license": "MIT",
