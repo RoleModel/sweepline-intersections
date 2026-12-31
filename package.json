@@ -21,8 +21,8 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "robust-predicates": "^2.0.4",
-    "tinyqueue": "^2.0.0"
+    "robust-predicates": "^3.0.3",
+    "tinyqueue": "^3.0.0"
   },
   "devDependencies": {
     "@rollup/plugin-buble": "^1.0.3",
