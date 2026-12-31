@@ -1,3 +1,13 @@
+## [v3.0.0] Dec 31, 2026
+
+- **Breaking:** Ship as ES modules only; `require` builds are gone
+- **Breaking:** Export the class as `SweeplineIntersections` from the main entry point, replacing `sweepline-intersections/dist/SweeplineIntersectionsClass`
+- **Breaking:** Remove the bundled and minified `dist/` files, including the one for script tags; the package now ships its source
+- Add TypeScript types for the `SweeplineIntersections` class
+- Install `@types/geojson` with the package, so TypeScript users no longer need to add it
+- Stop installing development tools (`ava`, `vitest`, and a Rollup plugin) as dependencies
+- Update `robust-predicates` and `tinyqueue` to version 3
+
 ## 2.0.0
 - More robust detection of intersections (inc on endpoints)
 - Remove webpack and ava as dev dependencies, and move to vite & vitest
