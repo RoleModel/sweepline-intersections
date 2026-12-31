@@ -9,7 +9,6 @@ export default function json (options = {
     return {
         name: 'geojson',
 
-        // eslint-disable-next-line no-shadow
         transform (json, id) {
             if (!filter(id)) return null
             try {

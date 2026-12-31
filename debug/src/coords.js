@@ -1,5 +1,5 @@
 
-import L from 'leaflet';
+import L from 'leaflet'
 
 L.Coordinates = L.Control.extend({
     options: {

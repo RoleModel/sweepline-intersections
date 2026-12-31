@@ -1,15 +1,17 @@
+import fs from 'fs'
 import path from 'path'
 import Benchmark from 'benchmark'
 import bentleyOttmann from 'bentley-ottmann-intersections'
 import gpsi from 'geojson-polygon-self-intersections'
 import isects from '2d-polygon-self-intersections'
-import loadJsonFile from 'load-json-file'
 
 import sweepline from '../src/main.js'
 
-const regression = loadJsonFile.sync(path.join('test', 'fixtures', 'notSimple', 'example1.geojson'))
-const switzerland = loadJsonFile.sync(path.join('test', 'fixtures', 'notSimple', 'switzerlandKinked.geojson'))
-const chile = loadJsonFile.sync(path.join('test', 'fixtures', 'notSimple', 'chileKinked.geojson'))
+const load = name => JSON.parse(fs.readFileSync(path.join('test', 'fixtures', 'notSimple', name), 'utf8'))
+
+const regression = load('example1.geojson')
+const switzerland = load('switzerlandKinked.geojson')
+const chile = load('chileKinked.geojson')
 
 const options = {
     onStart () { console.log(this.name) },

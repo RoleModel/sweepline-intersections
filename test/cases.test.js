@@ -1,17 +1,22 @@
 import {test, expect} from 'vitest'
+import fs from 'fs'
 import path from 'path'
-import glob from 'glob'
-
-import load from 'load-json-file'
 
 import sweepline, {SweeplineIntersections} from '../src/main'
 
-const trueFixtures = glob.sync(path.join(__dirname, 'fixtures', 'simple', '*.geojson'))
-const falseFixtures = glob.sync(path.join(__dirname, 'fixtures', 'notSimple', '*.geojson'))
+const load = filepath => JSON.parse(fs.readFileSync(filepath, 'utf8'))
+
+const listFixtures = (folder) => {
+    const dir = path.join(__dirname, 'fixtures', folder)
+    return fs.readdirSync(dir).filter(name => name.endsWith('.geojson')).map(name => path.join(dir, name))
+}
+
+const trueFixtures = listFixtures('simple')
+const falseFixtures = listFixtures('notSimple')
 
 test('simple fixtures', () => {
     for (const filepath of trueFixtures) {
-        const geojson = load.sync(filepath)
+        const geojson = load(filepath)
         const ips = sweepline(geojson)
         expect(ips.length).toBe(0)
     }
@@ -20,21 +25,21 @@ test('simple fixtures', () => {
 
 test('complex fixtures', () => {
     for (const filepath of falseFixtures) {
-        const geojson = load.sync(filepath)
+        const geojson = load(filepath)
         const ips = sweepline(geojson)
         expect(ips.length).toBe(geojson.properties.expectedIntersections)
     }
 })
 
 test('input data is not modified', () => {
-    const geojson = load.sync(path.join(__dirname, 'fixtures', 'notSimple', 'example.geojson'))
+    const geojson = load(path.join(__dirname, 'fixtures', 'notSimple', 'example.geojson'))
     const clonedData = JSON.parse(JSON.stringify(geojson))
     sweepline(geojson)
     expect(geojson).toEqual(clonedData)
 })
 
 test('ignoreSelfIntersections param works', () => {
-    const geojson = load.sync(path.join(__dirname, 'fixtures', 'notSimple', 'example.geojson'))
+    const geojson = load(path.join(__dirname, 'fixtures', 'notSimple', 'example.geojson'))
     const selfIntersectionsIgnored = sweepline(geojson, true)
     expect(selfIntersectionsIgnored.length).toBe(0)
 
