@@ -15,7 +15,7 @@ on:
 
 permissions:
   contents: write
-  id-token: write
+  id-token: write # the shared workflow's publish jobs request it, even when skipped
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && 'bump' || github.ref }}
@@ -26,7 +26,6 @@ jobs:
     with:
       bump-type: ${{ inputs.bump-type }}
       changelog: ${{ inputs.changelog }}
-      publish-npm: true
     secrets: inherit
 
   publish-gph:
