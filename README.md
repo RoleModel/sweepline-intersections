@@ -5,7 +5,7 @@ A small and fast module using a sweepline algorithm to detect intersections betw
 
 ### Install
 ````
-npm install sweepline-intersections
+npm install @rolemodel/sweepline-intersections
 ````
 
 ### Basic Use
@@ -14,7 +14,7 @@ Valid inputs: Geojson `Feature` or `Geometry` including `Polygon`, `LineString`,
 Returns an array of intersection points eg, [[x1, y1], [x2, y2]] 
 
 ````js
-    import findIntersections from 'sweepline-intersections'
+    import findIntersections from '@rolemodel/sweepline-intersections'
 
     const box = {type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]}
     const intersections = findIntersections(box)
@@ -24,7 +24,7 @@ Returns an array of intersection points eg, [[x1, y1], [x2, y2]]
 Also accepts an optional boolean argument second which when set to true means the module won't detect self-intersections and will only report intersections between different features. This defaults to false.
 eg 
 ````js
-    import findIntersections from 'sweepline-intersections'
+    import findIntersections from '@rolemodel/sweepline-intersections'
     const intersectionsBetweenFeature = findIntersections(featureCollection, true)
     // returns an array of intersection points between features
 ````
@@ -33,7 +33,7 @@ eg
 This library also provide a class-based approach which is helpful if you want to check multiple geometries against a single geometry. This allows you to save the state of the initial event queue with the primary geometry.
 
 ````js
-    import {SweeplineIntersections} from 'sweepline-intersections'
+    import {SweeplineIntersections} from '@rolemodel/sweepline-intersections'
 
     // create the base instance
     const sl = new SweeplineIntersections()
